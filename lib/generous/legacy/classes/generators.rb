@@ -1,17 +1,10 @@
 module Generators
-	GENERATORS_PATH = "/../lib/generous/legacy/generators/"
-	#TODO: Move this elsewhere?
-	if File.symlink?($0)
-		@base_dir = File.dirname(File.readlink($0)) + GENERATORS_PATH
-	else
-		@base_dir = File.dirname($0) + GENERATORS_PATH
-	end
+	GENERATORS_PATH = File.join(__dir__(), "..", "generators")
 
 	def self.get_generator generator_name
 		#TODO: Read a list of available paths
-
-		generator_package_path = @base_dir + generator_name + ".generator"
-		unless Dir.exists? generator_package_path
+		generator_package_path = File.join(GENERATORS_PATH, "#{generator_name}.generator")
+		unless Dir.exist? generator_package_path
 			puts generator_package_path
 			raise "The generator asked for (#{generator_name}) does not exist."
 			#TODO : Output all searched for folders.
