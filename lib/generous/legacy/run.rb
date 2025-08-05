@@ -133,7 +133,7 @@ Prettify.show_banner
 # TODO: Create a class to handle the configuration (parsing, validating...)
 # TODO: Check kwalify http://www.kuwata-lab.com/kwalify/
 begin
-	configFile = YAML::load(File.open($options.project_file))
+	configFile = YAML::load(File.open($options.project_file), aliases: true)
 rescue YAML::SyntaxError => e
 	$stderr.puts 'Error while analyzing YAML configuration.'
 	$stderr.puts e.message
